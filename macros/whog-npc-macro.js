@@ -4,8 +4,8 @@
   const FOLDER_NAME = "WHOG Low-Level NPCs";
   if (game.system.id !== "wandering-heroes") return ui.notifications.error("This macro needs the Wandering Heroes system.");
   if (!game.user.isGM) return ui.notifications.error("Only the GM can run this macro.");
-  if (!CONFIG.Actor.dataModels?.pawn?.schema?.fields?.skills) {
-    return ui.notifications.error("Update the Wandering Heroes system to version 0.2.0 or later first (it adds the NPC sheet).");
+  if (foundry.utils.isNewerVersion("0.2.0", game.system.version)) {
+    return ui.notifications.error(`Wandering Heroes ${game.system.version} is installed. Update the system to 0.2.0 or later (it adds the NPC sheet), then relaunch the world.`);
   }
 
   const npcs = [
