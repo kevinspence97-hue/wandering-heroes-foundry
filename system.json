@@ -1,0 +1,50 @@
+{
+  "id": "wandering-heroes",
+  "title": "Wandering Heroes of Ogre Gate",
+  "description": "A FoundryVTT system to play the Wuxia TTRPG Wandering Heroes of Ogre Gate by Bedrock Games",
+  "version": "0.2.0",
+  "compatibility": {
+    "minimum": "12",
+    "verified": "12"
+  },
+  "authors": [
+    {
+      "name": "kyspykes"
+    }
+  ],
+  "esmodules": [
+    "wandering-heroes.mjs"
+  ],
+  "styles": [
+    "styles/system-styles.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "documentTypes": {
+    "Actor": {
+      "hero": {},
+      "villain": {},
+      "pawn": {}
+    },
+    "Item": {
+      "weapon": {},
+      "spell": {}
+    }
+  },
+  "socket": false,
+  "initiative": "1d10",
+  "grid": {
+    "distance": 10,
+    "units": "ft"
+  },
+  "primaryTokenAttribute": "wounds",
+  "secondaryTokenAttribute": "imbalance",
+  "url": "https://github.com/kevinspence97-hue/wandering-heroes-foundry",
+  "manifest": "https://github.com/kevinspence97-hue/wandering-heroes-foundry/releases/latest/download/system.json",
+  "download": "https://github.com/kevinspence97-hue/wandering-heroes-foundry/releases/download/v0.2.0/wandering-heroes.zip"
+}

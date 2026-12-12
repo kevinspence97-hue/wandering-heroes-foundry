@@ -1,0 +1,90 @@
+<form class="{{cssClass}} whog-sheet whog-npc" autocomplete="off">
+
+  <header class="sheet-header">
+    <img class="profile-img" src="{{actor.img}}" data-edit="img" title="{{actor.name}}" height="90" width="90">
+    <div class="identity">
+      <div class="title-row">
+        <label class="field name-field"><span>Name</span><input type="text" name="name" value="{{actor.name}}"></label>
+        <div class="sheet-type">{{typeLabel}}</div>
+      </div>
+      <div class="npc-stats">
+        <label class="stat"><span>Qi</span><input type="number" name="system.qi" value="{{system.qi}}" data-dtype="Number"></label>
+        <div class="stat pair">
+          <span>Wounds</span>
+          <div><input type="number" name="system.wounds.value" value="{{system.wounds.value}}" data-dtype="Number"> / <input type="number" name="system.wounds.max" value="{{system.wounds.max}}" data-dtype="Number"></div>
+        </div>
+        <div class="stat pair">
+          <span>Imbalance</span>
+          <div><input type="number" name="system.imbalance.value" value="{{system.imbalance.value}}" data-dtype="Number"> / <input type="number" name="system.imbalance.max" value="{{system.imbalance.max}}" data-dtype="Number"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="npc-body">
+    <section class="box">
+      <header class="box-title"><h3>Defenses</h3></header>
+      <div class="npc-defenses">
+        {{#each defenses as |d|}}
+        <label class="stat"><span>{{d.label}}</span><input type="number" name="system.defenses.{{d.key}}" value="{{d.value}}" data-dtype="Number"></label>
+        {{/each}}
+      </div>
+    </section>
+
+    <section class="box">
+      <header class="box-title">
+        <h3>Skills</h3>
+        <a class="list-add" data-list="skills" title="Add skill"><i class="fas fa-plus"></i> Add</a>
+      </header>
+      <div class="npc-list">
+        <div class="list-head skills-grid"><span></span><span>Skill</span><span>Rank · Dice</span><span>Expertise</span><span></span></div>
+        {{#each skills as |s|}}
+        <div class="list-row skills-grid">
+          <a class="roll-skill" data-index="{{s.index}}" title="Roll"><i class="fas fa-dice"></i></a>
+          <input type="text" name="system.skills.{{s.index}}.name" value="{{s.name}}" placeholder="Skill name">
+          <select name="system.skills.{{s.index}}.rank" data-dtype="Number">
+            {{#each s.options as |o|}}<option value="{{o.value}}" {{#if o.selected}}selected{{/if}}>{{o.label}}</option>{{/each}}
+          </select>
+          <input type="text" name="system.skills.{{s.index}}.expertise" value="{{s.expertise}}">
+          <a class="list-delete" data-list="skills" data-index="{{s.index}}" title="Delete"><i class="fas fa-trash"></i></a>
+        </div>
+        {{else}}
+        <p class="empty">No skills yet. Click Add.</p>
+        {{/each}}
+      </div>
+    </section>
+
+    <section class="box">
+      <header class="box-title">
+        <h3>Attacks &amp; Weapons</h3>
+        <a class="list-add" data-list="attacks" title="Add attack"><i class="fas fa-plus"></i> Add</a>
+      </header>
+      <div class="npc-list">
+        <div class="list-head attacks-grid"><span></span><span>Attack</span><span>Rank · Dice</span><span>Damage</span><span>Notes</span><span></span></div>
+        {{#each attacks as |a|}}
+        <div class="list-row attacks-grid">
+          <a class="roll-attack" data-index="{{a.index}}" title="Roll attack"><i class="fas fa-dice"></i></a>
+          <input type="text" name="system.attacks.{{a.index}}.name" value="{{a.name}}" placeholder="e.g. Sword">
+          <select name="system.attacks.{{a.index}}.rank" data-dtype="Number">
+            {{#each a.options as |o|}}<option value="{{o.value}}" {{#if o.selected}}selected{{/if}}>{{o.label}}</option>{{/each}}
+          </select>
+          <input type="text" name="system.attacks.{{a.index}}.damage" value="{{a.damage}}">
+          <input type="text" name="system.attacks.{{a.index}}.notes" value="{{a.notes}}">
+          <a class="list-delete" data-list="attacks" data-index="{{a.index}}" title="Delete"><i class="fas fa-trash"></i></a>
+        </div>
+        {{else}}
+        <p class="empty">No attacks yet. Click Add.</p>
+        {{/each}}
+      </div>
+    </section>
+
+    <div class="npc-notes">
+      <section class="box"><header class="box-title"><h3>Combat Techniques</h3></header><textarea name="system.notes.combatTechniques">{{system.notes.combatTechniques}}</textarea></section>
+      <section class="box"><header class="box-title"><h3>Kung Fu Techniques</h3></header><textarea name="system.notes.kungfu">{{system.notes.kungfu}}</textarea></section>
+      <section class="box"><header class="box-title"><h3>Abilities</h3></header><textarea name="system.notes.abilities">{{system.notes.abilities}}</textarea></section>
+      <section class="box"><header class="box-title"><h3>Flaws</h3></header><textarea name="system.notes.flaws">{{system.notes.flaws}}</textarea></section>
+      <section class="box"><header class="box-title"><h3>Equipment</h3></header><textarea name="system.notes.equipment">{{system.notes.equipment}}</textarea></section>
+      <section class="box"><header class="box-title"><h3>Description &amp; Notes</h3></header><textarea name="system.notes.description">{{system.notes.description}}</textarea></section>
+    </div>
+  </section>
+</form>

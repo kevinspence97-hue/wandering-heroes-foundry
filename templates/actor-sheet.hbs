@@ -1,0 +1,169 @@
+{{#*inline "skillGroup"}}
+<section class="box skills">
+  <header class="box-title"><h3>{{group.label}}</h3><span class="exp-head">Expertise</span></header>
+  {{#each group.skills as |sk|}}
+  <div class="skill-row">
+    <a class="rollable skill-name" data-path="{{sk.path}}" data-label="{{sk.label}}" title="Roll {{sk.label}}">{{sk.label}}{{#if sk.specialty}}:{{/if}}</a>
+    {{#if sk.specialty}}
+    <input class="specialty" type="text" name="{{sk.path}}.specialty" value="{{sk.specialtyValue}}">
+    {{else}}
+    <span class="spacer"></span>
+    {{/if}}
+    <span class="pips">{{#each sk.pips as |p|}}<span class="pip {{#if p.filled}}filled{{/if}}" data-path="{{sk.path}}.rank" data-value="{{p.value}}"></span>{{/each}}</span>
+    <input class="expertise" type="text" name="{{sk.path}}.expertise" value="{{sk.expertise}}">
+  </div>
+  {{/each}}
+</section>
+{{/inline}}
+
+<form class="{{cssClass}} whog-sheet" autocomplete="off">
+
+  {{!-- ===== Header ===== --}}
+  <header class="sheet-header">
+    <img class="profile-img" src="{{actor.img}}" data-edit="img" title="{{actor.name}}" height="110" width="110">
+    <div class="identity">
+      <div class="title-row">
+        <label class="field name-field"><span>Name</span><input type="text" name="name" value="{{actor.name}}"></label>
+        <div class="sheet-type">Martial Hero</div>
+      </div>
+      <div class="details-grid">
+        {{#each details as |d|}}
+        <label class="field"><span>{{d.label}}</span><input type="text" name="system.details.{{d.key}}" value="{{d.value}}"></label>
+        {{/each}}
+      </div>
+    </div>
+  </header>
+
+  <nav class="sheet-tabs tabs" data-group="primary">
+    <a class="item" data-tab="main">Martial Hero</a>
+    <a class="item" data-tab="background">Background &amp; Kung Fu</a>
+  </nav>
+
+  <section class="sheet-body">
+
+    {{!-- ===== Page 1 ===== --}}
+    <div class="tab main" data-group="primary" data-tab="main">
+      <div class="columns">
+
+        {{!-- Left column --}}
+        <div class="col">
+          <section class="box defenses">
+            <header class="box-title"><h3>Defenses</h3></header>
+            {{#each defenses as |d|}}
+            <div class="defense-row">
+              <span class="def-name">{{d.label}}</span>
+              <span class="def-base">{{d.base}}+</span>
+              <span class="pips">{{#each d.pipsA as |p|}}<span class="pip {{#if p.filled}}filled{{/if}}" data-path="{{d.path}}.a" data-value="{{p.value}}"></span>{{/each}}</span>
+              <span class="plus">+</span>
+              <span class="pips">{{#each d.pipsB as |p|}}<span class="pip {{#if p.filled}}filled{{/if}}" data-path="{{d.path}}.b" data-value="{{p.value}}"></span>{{/each}}</span>
+              <span class="def-total">= {{d.total}}</span>
+            </div>
+            {{/each}}
+          </section>
+          {{> skillGroup group=groups.combat}}
+          {{> skillGroup group=groups.specialist}}
+          {{> skillGroup group=groups.mental}}
+        </div>
+
+        {{!-- Middle column --}}
+        <div class="col middle">
+          <section class="box kungfu">
+            <header class="box-title"><h3>Kung Fu</h3></header>
+            {{#each kungfu as |k|}}
+            <div class="kf-row">
+              <a class="rollable kf-name" data-path="{{k.path}}" data-label="{{k.label}}" title="Roll {{k.label}}">{{k.label}} <small>{{k.sub}}</small></a>
+              <span class="pips">{{#each k.pips as |p|}}<span class="pip {{#if p.filled}}filled{{/if}}" data-path="{{k.path}}" data-value="{{p.value}}"></span>{{/each}}</span>
+            </div>
+            {{/each}}
+            <label class="imbalance-rating"><span>Imbalance Rating</span><input type="number" name="system.imbalanceRating" value="{{system.imbalanceRating}}" data-dtype="Number"></label>
+          </section>
+
+          <section class="box qi">
+            <header class="box-title"><h3>Qi</h3></header>
+            <div class="qi-grid">
+              {{#each qiCells as |c|}}<span class="qi-cell {{#if c.active}}active{{/if}}" data-value="{{c.value}}">{{c.value}}</span>{{/each}}
+            </div>
+          </section>
+
+          <section class="box tracker">
+            <header class="box-title"><h3>Wounds</h3></header>
+            <div class="tracker-row">
+              <label><span>Current</span><input type="number" name="system.wounds.value" value="{{system.wounds.value}}" data-dtype="Number"></label>
+              <div class="max"><span>Max</span><strong>{{system.wounds.max}}</strong><small>Qi × 2 + 1</small></div>
+            </div>
+          </section>
+
+          <section class="box tracker">
+            <header class="box-title"><h3>Imbalance</h3></header>
+            <div class="tracker-row">
+              <label><span>Current</span><input type="number" name="system.imbalance.value" value="{{system.imbalance.value}}" data-dtype="Number"></label>
+              <div class="max"><span>Max</span><strong>{{system.imbalance.max}}</strong><small>12 + Qi</small></div>
+            </div>
+          </section>
+
+          <section class="box techniques grow">
+            <header class="box-title"><h3>Combat Techniques</h3></header>
+            <textarea name="system.notes.combatTechniques">{{system.notes.combatTechniques}}</textarea>
+          </section>
+        </div>
+
+        {{!-- Right column --}}
+        <div class="col">
+          {{> skillGroup group=groups.physical}}
+          {{> skillGroup group=groups.knowledge}}
+          <section class="box flaws grow">
+            <header class="box-title"><h3>Flaws</h3></header>
+            <textarea name="system.notes.flaws">{{system.notes.flaws}}</textarea>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    {{!-- ===== Page 2 ===== --}}
+    <div class="tab background" data-group="primary" data-tab="background">
+      <div class="row three">
+        <section class="box family">
+          <header class="box-title"><h3>Family</h3></header>
+          {{#each family as |f|}}
+          <label class="line-field"><span>{{f.label}}</span><input type="text" name="system.family.{{f.key}}" value="{{f.value}}"></label>
+          {{/each}}
+          <label class="line-field stacked"><span>Other(s)</span><textarea name="system.family.others">{{system.family.others}}</textarea></label>
+        </section>
+        <section class="box">
+          <header class="box-title"><h3>Grudges</h3></header>
+          <textarea name="system.notes.grudges">{{system.notes.grudges}}</textarea>
+        </section>
+        <section class="box">
+          <header class="box-title"><h3>Equipment</h3></header>
+          <textarea name="system.notes.equipment">{{system.notes.equipment}}</textarea>
+        </section>
+      </div>
+
+      <div class="row two">
+        <section class="box">
+          <header class="box-title"><h3>Experience</h3></header>
+          <textarea name="system.notes.experience">{{system.notes.experience}}</textarea>
+        </section>
+        <section class="box money">
+          <header class="box-title"><h3>Money</h3></header>
+          <label class="line-field"><span>Coins</span><input type="text" name="system.money.coins" value="{{system.money.coins}}"></label>
+          <div class="subhead">Taels</div>
+          <label class="line-field"><span>Silver</span><input type="text" name="system.money.silver" value="{{system.money.silver}}"></label>
+          <label class="line-field"><span>Gold</span><input type="text" name="system.money.gold" value="{{system.money.gold}}"></label>
+          <label class="line-field"><span>Paper Currency</span><input type="text" name="system.money.paper" value="{{system.money.paper}}"></label>
+        </section>
+      </div>
+
+      <section class="box kf-techniques">
+        <header class="box-title"><h3>Kung Fu Techniques</h3></header>
+        <div class="kf-cols">
+          <label><span>Normal</span><textarea name="system.notes.kfNormal">{{system.notes.kfNormal}}</textarea></label>
+          <label><span>Counter</span><textarea name="system.notes.kfCounter">{{system.notes.kfCounter}}</textarea></label>
+          <label><span>Stance</span><textarea name="system.notes.kfStance">{{system.notes.kfStance}}</textarea></label>
+          <label><span>Other</span><textarea name="system.notes.kfOther">{{system.notes.kfOther}}</textarea></label>
+        </div>
+      </section>
+    </div>
+
+  </section>
+</form>
