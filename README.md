@@ -7,7 +7,7 @@ A Foundry VTT game system for *Wandering Heroes of Ogre Gate* (Bedrock Games).
 In Foundry's setup screen, go to **Game Systems → Install System** and paste this manifest URL:
 
 ```
-https://github.com/kevinspence97-hue/wandering-heroes-foundry/releases/latest/download/system.json
+https://raw.githubusercontent.com/kevinspence97-hue/wandering-heroes-foundry/main/system.json
 ```
 
 ## What's included
@@ -24,6 +24,6 @@ Skill rolls: rank 0 rolls 2d10 and keeps the lowest; rank 1 rolls 1d10; rank 2 a
 
 ## Releasing a new version
 
-1. Bump `version` in `system.json` and update the `download` URL to match.
-2. Zip the system files (with `system.json` at the root of the zip) as `wandering-heroes.zip`.
-3. Create a GitHub release tagged `v<version>` and attach both `wandering-heroes.zip` and `system.json`.
+1. Bump `version` in `system.json`.
+2. Rebuild `dist/wandering-heroes.zip` from the system files, with `system.json` at the root of the zip.
+3. Commit and push to `main`. Foundry reads the manifest from `main`, so it will offer the update.
